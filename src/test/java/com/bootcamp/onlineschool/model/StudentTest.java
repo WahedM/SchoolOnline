@@ -21,7 +21,7 @@ public class StudentTest {
     
     @BeforeEach
     public void setUp() {
-        student = new Student("STU001", "John Doe", "john@school.edu");
+        student = new Student("STU001", "John Doe", "john@school.edu", 20);
     }
     
     @Test
@@ -39,7 +39,7 @@ public class StudentTest {
     public void testEmailValidation() {
         assertTrue(student.isValidEmail());
         
-        Student invalidStudent = new Student("STU002", "Jane Doe", "invalid-email");
+        Student invalidStudent = new Student("STU002", "Jane Doe", "invalid-email", 20);
         assertFalse(invalidStudent.isValidEmail());
     }
     
@@ -88,11 +88,44 @@ public class StudentTest {
     @Test
     @DisplayName("Should compare students by ID")
     public void testEqualsAndHashCode() {
-        Student student2 = new Student("STU001", "Different Name", "different@school.edu");
-        Student student3 = new Student("STU002", "John Doe", "john@school.edu");
+        Student student2 = new Student("STU001", "Different Name", "different@school.edu", 21);
+        Student student3 = new Student("STU002", "John Doe", "john@school.edu", 45);
         
         assertEquals(student, student2);
         assertNotEquals(student, student3);
         assertEquals(student.hashCode(), student2.hashCode());
+    }
+
+    @Test
+    @DisplayName("Should validate student age")
+    public void testAgeValidation() {
+        student.setStudentAge(16);
+        assertEquals(16, student.getStudentAge());
+
+        student.setStudentAge(100);
+        assertEquals(100, student.getStudentAge());
+
+        student.setStudentAge(50);
+        assertEquals(50, student.getStudentAge());
+    }
+
+    @Test
+    @DisplayName("Should throw exception for invalid age")
+    public void testInvalidAge() {
+        assertThrows(IllegalArgumentException.class, () -> student.setStudentAge(15));
+
+        assertThrows(IllegalArgumentException.class, () -> student.setStudentAge(101));
+
+        assertThrows(IllegalArgumentException.class, () -> student.setStudentAge(-5));
+    }
+
+    @Test
+    @DisplayName("Should update age")
+    public void testUpdateAge() {
+        student.setStudentAge(20);
+        assertEquals(20, student.getStudentAge());
+
+        student.setStudentAge(100);
+        assertEquals(100, student.getStudentAge());
     }
 }

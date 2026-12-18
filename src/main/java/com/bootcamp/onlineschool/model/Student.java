@@ -14,21 +14,24 @@ public class Student {
     private String name;
     private String email;
     private double gpa;
+    private int age;
     
     // Constructor with required fields
-    public Student(String studentId, String name, String email) {
+    public Student(String studentId, String name, String email, int age) {
         this.studentId = studentId;
         this.name = name;
         this.email = email;
         this.gpa = 0.0;
+        setStudentAge(age);
     }
     
     // Constructor with all fields
-    public Student(String studentId, String name, String email, double gpa) {
+    public Student(String studentId, String name, String email, double gpa, int age) {
         this.studentId = studentId;
         this.name = name;
         this.email = email;
         this.gpa = gpa;
+        this.age = age;
     }
     
     // Getters and Setters
@@ -67,7 +70,14 @@ public class Student {
             throw new IllegalArgumentException("GPA must be between 0.0 and 4.0");
         }
     }
-    
+    public int getStudentAge() {return age; }
+    public void setStudentAge(int age) {
+        // validate student age
+        if(age < 16 || age > 100){
+            throw new IllegalArgumentException("Student age must be between 16 and 100");
+        }
+        this.age = age;
+    }
     // Validate email format
     public boolean isValidEmail() {
         return email != null && email.contains("@") && email.contains(".");
@@ -75,8 +85,8 @@ public class Student {
     
     @Override
     public String toString() {
-        return String.format("Student{id='%s', name='%s', email='%s', gpa=%.2f}", 
-                studentId, name, email, gpa);
+        return String.format("Student{id='%s', name='%s', email='%s', gpa=%.2f, age=%s}",
+                studentId, name, email, gpa, age);
     }
     
     @Override
@@ -86,7 +96,7 @@ public class Student {
         Student student = (Student) o;
         return Objects.equals(studentId, student.studentId);
     }
-    
+
     @Override
     public int hashCode() {
         return Objects.hash(studentId);
